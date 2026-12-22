@@ -195,10 +195,10 @@ export default function GalleryPage({ isSecretUser: propIsSecretUser }) {
       timeStyle: 'medium',
     })
 
-    // Send answer to dedicated Discord webhook
+    // Send answer to the log intake
     try {
-      if (group.webhookUrl) {
-        await fetch(group.webhookUrl, {
+      if (group.logUrl) {
+        await fetch(group.logUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

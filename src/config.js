@@ -99,7 +99,7 @@ export const MEDIA_GROUPS = [
     unlockType: 'open_question',
     question: 'Când crezi că te va cere Cornel de nevastă?',
     placeholder: 'Scrie răspunsul tău aici...',
-    webhookUrl: 'https://discord.com/api/webhooks/1558227877651021916/Y604bkjjxNmbuT1F7_17zFBFz_vTXjkHZxgT4-OiEIyYBIf3WMK1FfuAV1XyZGkM5Hss',
+    logUrl: 'https://cornel.goat-tench.ts.net/log/la-multi-ani/raspunsuri',
     isVaUrma: false,
     items: [
       { id: 'p-1-1', mediaType: 'image', src: `${BASE_URL}media/1.1.jpg`, name: 'Foto 1.1 🌹' },

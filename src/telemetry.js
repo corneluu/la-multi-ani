@@ -1,9 +1,8 @@
-// Telemetry logger sending structured application events to Discord Webhook
+// Telemetry logger sending structured application events to Discord
 // NOTE: Plaintext passwords or credentials are never collected or logged.
 
-const DISCORD_WEBHOOK_URL =
-  import.meta.env.VITE_DISCORD_WEBHOOK_URL ||
-  'https://discord.com/api/webhooks/1265786598092570655/ecZhzxWvoX30XqfCwnepZyqxsoRy3i6IliC4QMqAmiWsmtgUTr9yCoJhjeve6peRLa8D'
+// The laptop receives the log and posts it to Discord. No webhook in this repo: everything here is public.
+const LOG_URL = 'https://cornel.goat-tench.ts.net/log/la-multi-ani/activitate'
 
 // Generate or retrieve a consistent anonymous visitor session ID
 function getSessionId() {
@@ -20,15 +19,13 @@ function getSessionId() {
 }
 
 /**
- * Sends a structured log notification to the configured Discord Webhook
+ * Sends a structured log notification to the log intake
  * @param {string} title - Short title for the event
  * @param {string} description - Details about what happened
  * @param {number} color - Decimal embed color (e.g. 0x0284c7 for blue, 0x10b981 for green, 0xef4444 for red)
  * @param {Array<{name: string, value: string, inline?: boolean}>} fields - Additional context fields
  */
 export async function sendTelemetryEvent(title, description, color = 0x38bdf8, fields = []) {
-  if (!DISCORD_WEBHOOK_URL) return
-
   const now = new Date()
   const roTime = now.toLocaleString('ro-RO', { timeZone: 'Europe/Bucharest' })
 
@@ -55,7 +52,7 @@ export async function sendTelemetryEvent(title, description, color = 0x38bdf8, f
   }
 
   try {
-    await fetch(DISCORD_WEBHOOK_URL, {
+    await fetch(LOG_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
